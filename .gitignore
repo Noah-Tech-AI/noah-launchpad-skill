@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+# never commit keys
+*keypair*.json
+id.json
+
+# lockfile stays local
+package-lock.json

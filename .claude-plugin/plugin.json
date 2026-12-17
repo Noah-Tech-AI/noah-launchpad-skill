@@ -1,0 +1,13 @@
+{
+  "name": "noah-launch",
+  "version": "0.1.0",
+  "description": "Launch and trade tokens on Noah Launchpad (Raydium LaunchLab on Solana) from your own wallet. Non-custodial: signs locally, dry-runs by default.",
+  "author": {
+    "name": "Noah AI",
+    "url": "https://launch.trynoah.ai"
+  },
+  "homepage": "https://launch.trynoah.ai/developers",
+  "license": "MIT",
+  "repository": "https://github.com/Noah-Tech-AI/noah-launchpad-skill",
+  "keywords": ["solana", "token-launch", "raydium", "launchlab", "noah"]
+}

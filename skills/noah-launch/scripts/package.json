@@ -1,0 +1,18 @@
+{
+  "name": "noah-launch-scripts",
+  "private": true,
+  "license": "MIT",
+  "description": "Runtime dependencies for the noah-launch skill's CLI. Installed by `node noah.mjs setup` into this folder.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@ardrive/turbo-sdk": "2.1.0",
+    "@raydium-io/raydium-sdk-v2": "0.2.88-alpha",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "bs58": "^6.0.0"
+  }
+}

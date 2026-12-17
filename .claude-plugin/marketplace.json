@@ -1,0 +1,17 @@
+{
+  "name": "noah-launchpad",
+  "owner": {
+    "name": "Noah AI",
+    "url": "https://launch.trynoah.ai"
+  },
+  "metadata": {
+    "description": "Noah Launchpad tools for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "noah-launch",
+      "source": "./",
+      "description": "Launch and trade tokens on Noah Launchpad (Raydium LaunchLab on Solana) from your own wallet."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "network": "mainnet-beta",
+  "launchpadUrl": "https://launch.trynoah.ai",
+  "configUrl": "https://launch.trynoah.ai/noah-launch.json",
+  "arweaveGateway": "https://turbo-gateway.com",
+  "program": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+  "platforms": {
+    "standard": {
+      "id": "CB5xeZSFZEz3u2BaHVhbH9PyfwnfmckxRx5dqUzX4frV",
+      "description": "Untaxed Token-2022 token. A 1.25% platform fee on curve trades, plus 0.5% to the creator. After graduation the creator gets 0.75% of trading volume, claimed from Noah's fee-distributor program (Av8cLYdp5FWb5g3iWfNA7Y1u6EC28TobagYPreWqP11x). Launch rules are enforced on chain: only the pairs in \"quotes\", each against its globalConfig and raise, with the pair's allow-list entry and curve rule as the last two accounts."
+    }
+  },
+  "previousPlatforms": ["6LPF9dGkZCgYfkGyNEF3EVqXq488PvwCWsfQHrHc2hMk"],
+  "creatorShare": {
+    "program": "Av8cLYdp5FWb5g3iWfNA7Y1u6EC28TobagYPreWqP11x",
+    "rate": "0.75% of trading volume after graduation, in the paired token, for tokens launched on platforms.standard.id",
+    "instructions": ["open_coin", "harvest_creator_fee", "creator_claim"]
+  },
+  "curve": {
+    "type": "ConstantCurve",
+    "migrateType": "cpmm",
+    "baseDecimals": 6,
+    "supply": "1000000000000000",
+    "totalSellA": "793100000000000",
+    "referenceRaiseSol": 85,
+    "cpmmCreatorFeeOn": 0,
+    "vesting": {
+      "totalLockedAmount": "0",
+      "cliffPeriod": "0",
+      "unlockPeriod": "0"
+    },
+    "raise": "Fixed per pair and checked on chain: quotes[].raise, raw units of the paired token (85 SOL, 5,000 USDC, and so on for each of the 11 pairs)."
+  },
+  "limits": {
+    "nameMax": 32,
+    "symbolMax": 10,
+    "imageMaxBytes": 102400,
+    "imageTypes": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ]
+  },
+  "rules": {
+    "enforced": true,
+    "remainingAccounts": [
+      "platform_allow_config",
+      "platform_curve_rule"
+    ],
+    "seeds": "[name, platformId, globalConfig], program LaunchLab, both read-only, after the create instruction's own accounts",
+    "errors": {
+      "3012": "AccountNotInitialized",
+      "6018": "NotEnoughRemainingAccounts",
+      "6025": "CurveParamNotMatchPlatformRule"
+    },
+    "feeVaults": "Since 7 Dec 2026 LaunchLab's fee vaults use prefixed seeds: [\"platform_fee_vault_seed\", platformId, quoteMint] and [\"creator_fee_vault_seed\", creator, quoteMint] (Raydium SDK 0.2.88-alpha or later). Pass these in every curve buy and sell and in the creator-fee claim."
+  },
+  "quotes": [
+    {"symbol": "SOL", "mint": "So11111111111111111111111111111111111111112", "name": "Solana", "category": "Solana", "globalConfig": "6s1xP3hpbAfFoNtUNF8mfHsjr2Bd97JxFJRWLbL6aHuX", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 9, "raise": "85000000000", "allowConfig": "J65NrDtsjDmYU5cSmCo3ng2Wzn5842fUSWAVkxw1WnGK", "curveRule": "DfrbaBxLMSdTDifznUuD3eme77gsEBmFapdHfy4dJDwc", "platformFeeVault": "GD9UqaTtmy3i1Lb5zu52bp8qvwK2fywrK1TfmC1JAHkC"},
+    {"symbol": "USDC", "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "name": "USD Coin", "category": "Currencies", "globalConfig": "8gj14w8vkNZjJTPak6e96Uf1sY438WKheH4s5dHyxiRw", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 6, "raise": "5000000000", "allowConfig": "7NVwaVCsNnkxVjagaPGJjevvCSF3N2kJnrCSA7ntUfPG", "curveRule": "HFRVtYf2F8NjSmjH4ooKaXCLaDZtgxRgcsPMS99gaQuw", "platformFeeVault": "HawvEToHxZkdEdyDrKCBaikjHnKipsKiCu9ULn9u1vpE"},
+    {"symbol": "WBTC", "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh", "name": "Wrapped Bitcoin", "category": "Sunrise", "globalConfig": "8csjxupsXZT6mg1nHSRTfypa8oHLmxGSqz6Vk3oC4wDu", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 8, "raise": "11000000", "allowConfig": "HRtd3yF3193HnZ6rDsseZeQvYL9UP9sLpDkb2VPaFAvQ", "curveRule": "4jKd9ZZqtL4oDFo649kUK9n9HDtkie7GGosg4jiBH9xi", "platformFeeVault": "Gy3WjbJp87BdeoDc4B1fdDrg63dS9cA3w6eZ5KWD8JEM"},
+    {"symbol": "WETH", "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs", "name": "Wrapped Ether", "category": "Sunrise", "globalConfig": "993qEdGYzDAr8Cdjo8uUfAp1YR2m6Gp2sg9vywwfNzyg", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 8, "raise": "350000000", "allowConfig": "8WX8T2spVDK2bQaHx6SUp22BwKTDAGk8W7zUFfn7kW44", "curveRule": "72x7SBuwMDXPVxZD9NcAybiNmHeH3MvNruoyBqfxBYts", "platformFeeVault": "3tV1jJ9PwNEUPusXZJsM5Hk3VtAjfcWfz6Ncw4L6yZJk"},
+    {"symbol": "HYPE", "mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g", "name": "Hyperliquid", "category": "Sunrise", "globalConfig": "3yFuYHJBZ6Fw4KSVNFp7F6kJLk7BEPkTrnPcSmVWyPBV", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 9, "raise": "76000000000", "allowConfig": "AANjuDeSBwfK4G6EnqhDkEpG1i5wEetz8Q9P6Z3EwYKg", "curveRule": "4itrgr8BHCPMb3jLW6NsdzbSxFCKfh4e8ZmPvVU9qeky", "platformFeeVault": "6Pz2GZJqSP6do3MijZ16iLFLL5WYbuUFVxixHhg4Ghv2"},
+    {"symbol": "ZEC", "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS", "name": "Zcash", "category": "Sunrise", "globalConfig": "E2fd24QycuwszEK8WyU8CgtCfp5bUkTMenUthzgShJxA", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 8, "raise": "750000000", "allowConfig": "6tezKXeDXeAwQ5oPviSfNASgAhiWNkH5196VFLdKzdGD", "curveRule": "2ihy7qwJ2NY2vYwSvsKaxmnbJrXVTKyF5nLbRM9CuRkS", "platformFeeVault": "139TWQWQ4WwqEh4hgjppaQAY7b7qgByP3Mt2ZLoANGDK"},
+    {"symbol": "MU", "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1", "name": "Micron", "category": "Sunrise", "globalConfig": "CKVcp3iWp1Gs3oe1ZvEMfJESTrMN6yRPu9XDi1r3RU6v", "quoteTokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "decimals": 6, "raise": "6000000", "allowConfig": "FECVqqcoTh8pUdUCFAvTV6m2vaYQTi6ejicGCtUexD4u", "curveRule": "Dhp6joAZQSjnPcX2qbdmU13KjAKBEroX7Xo84cWJNKxC", "platformFeeVault": "9xdpuwndZHV3imHig8X2XmiBh8c3zHDBJDMepT8WbG1k"},
+    {"symbol": "USDV", "mint": "USDvUSpnhCr9yBgj3UyVrD239HRUv4RsHwH2FxsWuMk", "name": "Solomon USDv", "category": "Sunrise", "globalConfig": "9PpBPBdh9yqb1uxm1CkPdMJXy8y8SB3XFFC1pzRkr3NT", "quoteTokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "decimals": 6, "raise": "5000000000", "allowConfig": "Argjq7byu9Zxx7ZKfeREFQh1xLMsbmyWwwuuzw8QnbLk", "curveRule": "69ZvdDRXCUWYMnHEFXqfG5ENo8yotUjncyh5BRC5E7Wz", "platformFeeVault": "4CEScgsKyEmJka6MoaWZhBvJ3LY1nfkqWvuAJSQeLYqV"},
+    {"symbol": "NVDA", "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv", "name": "Nvidia", "category": "Sunrise", "globalConfig": "7WQAkFGjiqfXTBYWvM6qtFsR7nUy5GAm6ntrP4TJjn1L", "quoteTokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "decimals": 6, "raise": "39000000", "allowConfig": "BbBe8s2km317cajfJLfX7SS9u9fyeDSSbRNijarfs9sc", "curveRule": "F9iZW4rJzEHmCEvZv8AguDRSu8KLvrB9F3fzMHLYn2ir", "platformFeeVault": "GniFLj8VBfQVwQ9rypGotZLAJAiQCcAPMKhMMuB8x2gc"},
+    {"symbol": "NEAR", "mint": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG", "name": "NEAR", "category": "Sunrise", "globalConfig": "C4RwEFzNqD29zEUApaZtDNYasEFd12Dqwrk39nPs2nUA", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 9, "raise": "2150000000000", "allowConfig": "3jmVvts2F265ApMwmhxpWWSQjHo6vAnNuDhCLj9D84UK", "curveRule": "Cyc5DfkypWz4gL3ac4VwjAvfNSHtXTgXAUknBVBE7vKD", "platformFeeVault": "CqbuUwBXSd5FJfMd4yjxttaiH6KUouFoNwcsHLAYjFa5"},
+    {"symbol": "BP", "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy", "name": "Backpack", "category": "Sunrise", "globalConfig": "7wJGx2FPZkrriYFzQVQfYrVf7nmTvr5WryUooZFBYS6X", "quoteTokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "decimals": 9, "raise": "8500000000000", "allowConfig": "9Bp6ZH3nE1f9ZLuDA5BM4wsYVaG44s5YFPQXoVSvGmaS", "curveRule": "FRHYgnH7YELjnCQhGiSSojkDMk1Mq58PpRJyQPzu8QYS", "platformFeeVault": "FTr9krMGCEiAH2M9BLA2DwUschiPB8WEkV4GyW1EyZxb"}
+  ]
+}

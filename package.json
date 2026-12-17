@@ -1,0 +1,33 @@
+{
+  "name": "@noah-tech-ai/noah-launch",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Launch and trade tokens on Noah Launchpad (Raydium LaunchLab) from your coding agent or a script. Non-custodial: your keypair never leaves your machine.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Noah-Tech-AI/noah-launchpad-skill.git"
+  },
+  "bin": {
+    "noah-launch": "skills/noah-launch/scripts/noah.mjs"
+  },
+  "files": [
+    "skills",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "noah": "node skills/noah-launch/scripts/noah.mjs",
+    "check-syntax": "for f in skills/noah-launch/scripts/noah.mjs skills/noah-launch/scripts/lib/*.mjs; do node --check \"$f\" || exit 1; done && echo syntax ok"
+  },
+  "dependencies": {
+    "@ardrive/turbo-sdk": "2.1.0",
+    "@raydium-io/raydium-sdk-v2": "0.2.88-alpha",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "bs58": "^6.0.0"
+  }
+}
